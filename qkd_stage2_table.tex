@@ -1,0 +1,27 @@
+% Wymaga pakietu booktabs
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Test & QKD surowy (PA) & QKD vN & QKD XOR \\
+\midrule
+Frequency & 0.5961 & 0.8851 & 0.6668 \\
+BlockFrequency & 0.1160 & 0.9985 & 0.2167 \\
+Runs & 0.1146 & 0.0185 & 0.6670 \\
+LongestRun & 0.2648 & 0.4743 & 0.5371 \\
+Rank & 0.7584 & 0.9207 & 0.7374 \\
+DFT & 0.6398 & 0.5580 & 0.4368 \\
+NonOverlapping & 0.4164 & 0.0500 & 0.6262 \\
+Overlapping & 0.8820 & 0.4601 & 0.2842 \\
+Serial-p1 & 0.8567 & 0.4292 & 0.8781 \\
+Serial-p2 & 0.8612 & 0.4039 & 0.8658 \\
+ApEn & 0.9143 & 0.1412 & 0.6335 \\
+Cusum-F & 0.3918 & 0.4547 & 0.4280 \\
+Cusum-B & 0.8470 & 0.3533 & 0.8045 \\
+RandExcVar-min & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{Wyniki testów NIST SP 800-22 dla klucza QKD BB84 (Clavis II, szpula 6{,}632~km; wartości $p$; pogrubione: $p<0{,}01$; -- : test nie ma zastosowania dla danej długości ciągu).}
+\label{tab:qkd_nist}
+\end{table}

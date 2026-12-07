@@ -1,0 +1,65 @@
+﻿typ,zbior,test,etykieta,n_bits,p_value,alpha,wynik,uwagi,K_eff,n_sub,proporcja,dolna_granica,wynik_proporcji,p_jednorodnosci,wynik_jednorodnosci
+pojedynczy,QKD surowy (1M),1 Frequency (Monobit),Frequency,1000000,0.59611193,0.01,PASS,,,,,,,,
+pojedynczy,QKD surowy (1M),2 Block Frequency,BlockFrequency,1000000,0.11598512,0.01,PASS,"M=128, N=7812 (zalecenie NIST: N<100)",,,,,,,
+pojedynczy,QKD surowy (1M),3 Runs,Runs,1000000,0.11463005,0.01,PASS,,,,,,,,
+pojedynczy,QKD surowy (1M),4 Longest Run of Ones,LongestRun,1000000,0.26484012,0.01,PASS,"M=10000, N=100, K=6",,,,,,,
+pojedynczy,QKD surowy (1M),5 Binary Matrix Rank,Rank,1000000,0.75840902,0.01,PASS,N=976,,,,,,,
+pojedynczy,QKD surowy (1M),6 DFT (Spectral),DFT,1000000,0.6397788,0.01,PASS,"N1=475051, N0=475000.0",,,,,,,
+pojedynczy,QKD surowy (1M),7 Non-overlapping Template,NonOverlapping,1000000,0.41644624,0.01,PASS,"m=9, N=8, M=125000",,,,,,,
+pojedynczy,QKD surowy (1M),8 Overlapping Template,Overlapping,1000000,0.88202358,0.01,PASS,"m=9, M=1032, N=968",,,,,,,
+pojedynczy,QKD surowy (1M),9 Serial,Serial-p1,1000000,0.85669011,0.01,PASS,m=8,,,,,,,
+pojedynczy,QKD surowy (1M),9 Serial,Serial-p2,1000000,0.86118574,0.01,PASS,m=8,,,,,,,
+pojedynczy,QKD surowy (1M),10 Approximate Entropy,ApEn,1000000,0.91427439,0.01,PASS,m=8,,,,,,,
+pojedynczy,QKD surowy (1M),11 Cumulative Sums,Cusum-F,1000000,0.39181234,0.01,PASS,"zF=1293, zB=763",,,,,,,
+pojedynczy,QKD surowy (1M),11 Cumulative Sums,Cusum-B,1000000,0.84704027,0.01,PASS,"zF=1293, zB=763",,,,,,,
+pojedynczy,QKD surowy (1M),12 Random Excursions Variant,RandExcVar-min,1000000,0.010877054,0.01,N/D,J=2 (< 500: test nie ma zastosowania wg NIST),,,,,,,
+pojedynczy,QKD Von Neumann,1 Frequency (Monobit),Frequency,262372,0.88513058,0.01,PASS,,,,,,,,
+pojedynczy,QKD Von Neumann,2 Block Frequency,BlockFrequency,262372,0.99846624,0.01,PASS,"M=128, N=2049 (zalecenie NIST: N<100)",,,,,,,
+pojedynczy,QKD Von Neumann,3 Runs,Runs,262372,0.018548342,0.01,PASS,,,,,,,,
+pojedynczy,QKD Von Neumann,4 Longest Run of Ones,LongestRun,262372,0.47426363,0.01,PASS,"M=128, N=2049, K=5",,,,,,,
+pojedynczy,QKD Von Neumann,5 Binary Matrix Rank,Rank,262372,0.92067413,0.01,PASS,N=256,,,,,,,
+pojedynczy,QKD Von Neumann,6 DFT (Spectral),DFT,262372,0.55798922,0.01,PASS,"N1=124594, N0=124626.7",,,,,,,
+pojedynczy,QKD Von Neumann,7 Non-overlapping Template,NonOverlapping,262372,0.049964897,0.01,PASS,"m=9, N=8, M=32796",,,,,,,
+pojedynczy,QKD Von Neumann,8 Overlapping Template,Overlapping,262372,0.46010676,0.01,PASS,"m=9, M=1032, N=254",,,,,,,
+pojedynczy,QKD Von Neumann,9 Serial,Serial-p1,262372,0.42917378,0.01,PASS,m=8,,,,,,,
+pojedynczy,QKD Von Neumann,9 Serial,Serial-p2,262372,0.40392059,0.01,PASS,m=8,,,,,,,
+pojedynczy,QKD Von Neumann,10 Approximate Entropy,ApEn,262372,0.14123227,0.01,PASS,m=8,,,,,,,
+pojedynczy,QKD Von Neumann,11 Cumulative Sums,Cusum-F,262372,0.45465407,0.01,PASS,"zF=618, zB=692",,,,,,,
+pojedynczy,QKD Von Neumann,11 Cumulative Sums,Cusum-B,262372,0.35330564,0.01,PASS,"zF=618, zB=692",,,,,,,
+pojedynczy,QKD Von Neumann,12 Random Excursions Variant,RandExcVar-min,262372,0.20309179,0.01,N/D,J=100 (< 500: test nie ma zastosowania wg NIST),,,,,,,
+pojedynczy,QKD XOR-folding,1 Frequency (Monobit),Frequency,525056,0.66677528,0.01,PASS,,,,,,,,
+pojedynczy,QKD XOR-folding,2 Block Frequency,BlockFrequency,525056,0.21671548,0.01,PASS,"M=128, N=4102 (zalecenie NIST: N<100)",,,,,,,
+pojedynczy,QKD XOR-folding,3 Runs,Runs,525056,0.66696125,0.01,PASS,,,,,,,,
+pojedynczy,QKD XOR-folding,4 Longest Run of Ones,LongestRun,525056,0.53705194,0.01,PASS,"M=128, N=4102, K=5",,,,,,,
+pojedynczy,QKD XOR-folding,5 Binary Matrix Rank,Rank,525056,0.73739779,0.01,PASS,N=512,,,,,,,
+pojedynczy,QKD XOR-folding,6 DFT (Spectral),DFT,525056,0.43681278,0.01,PASS,"N1=249463, N0=249401.6",,,,,,,
+pojedynczy,QKD XOR-folding,7 Non-overlapping Template,NonOverlapping,525056,0.62620506,0.01,PASS,"m=9, N=8, M=65632",,,,,,,
+pojedynczy,QKD XOR-folding,8 Overlapping Template,Overlapping,525056,0.2841732,0.01,PASS,"m=9, M=1032, N=508",,,,,,,
+pojedynczy,QKD XOR-folding,9 Serial,Serial-p1,525056,0.87809669,0.01,PASS,m=8,,,,,,,
+pojedynczy,QKD XOR-folding,9 Serial,Serial-p2,525056,0.86576449,0.01,PASS,m=8,,,,,,,
+pojedynczy,QKD XOR-folding,10 Approximate Entropy,ApEn,525056,0.63353548,0.01,PASS,m=8,,,,,,,
+pojedynczy,QKD XOR-folding,11 Cumulative Sums,Cusum-F,525056,0.42804608,0.01,PASS,"zF=900, zB=588",,,,,,,
+pojedynczy,QKD XOR-folding,11 Cumulative Sums,Cusum-B,525056,0.80445524,0.01,PASS,"zF=900, zB=588",,,,,,,
+pojedynczy,QKD XOR-folding,12 Random Excursions Variant,RandExcVar-min,525056,0.011169835,0.01,N/D,J=70 (< 500: test nie ma zastosowania wg NIST),,,,,,,
+wielosekwencyjny,QKD surowy (po PA),1 Frequency (Monobit),Frequency,,,0.01,,,100,10000,1.0000,0.9602,PASS,0.851383,PASS
+wielosekwencyjny,QKD surowy (po PA),2 Block Frequency,BlockFrequency,,,0.01,,,100,10000,0.9800,0.9602,PASS,0.249284,PASS
+wielosekwencyjny,QKD surowy (po PA),3 Runs,Runs,,,0.01,,,100,10000,1.0000,0.9602,PASS,0.145326,PASS
+wielosekwencyjny,QKD surowy (po PA),4 Longest Run of Ones,LongestRun,,,0.01,,,100,10000,1.0000,0.9602,PASS,0.145326,PASS
+wielosekwencyjny,QKD surowy (po PA),6 DFT (Spectral),DFT,,,0.01,,,100,10000,0.9900,0.9602,PASS,0.213309,PASS
+wielosekwencyjny,QKD surowy (po PA),7 Non-overlapping Template,NonOverlapping,,,0.01,,,100,10000,1.0000,0.9602,PASS,0.851383,PASS
+wielosekwencyjny,QKD surowy (po PA),9 Serial,Serial-p1,,,0.01,,,100,10000,0.9700,0.9602,PASS,0.366918,PASS
+wielosekwencyjny,QKD surowy (po PA),9 Serial,Serial-p2,,,0.01,,,100,10000,1.0000,0.9602,PASS,0.319084,PASS
+wielosekwencyjny,QKD surowy (po PA),10 Approximate Entropy,ApEn,,,0.01,,,100,10000,0.9700,0.9602,PASS,0.637119,PASS
+wielosekwencyjny,QKD surowy (po PA),11 Cumulative Sums,Cusum-F,,,0.01,,,100,10000,1.0000,0.9602,PASS,0.437274,PASS
+wielosekwencyjny,QKD surowy (po PA),11 Cumulative Sums,Cusum-B,,,0.01,,,100,10000,1.0000,0.9602,PASS,0.964295,PASS
+wielosekwencyjny,QKD XOR-folding,1 Frequency (Monobit),Frequency,,,0.01,,,100,5000,1.0000,0.9602,PASS,0.657933,PASS
+wielosekwencyjny,QKD XOR-folding,2 Block Frequency,BlockFrequency,,,0.01,,,100,5000,1.0000,0.9602,PASS,0.514124,PASS
+wielosekwencyjny,QKD XOR-folding,3 Runs,Runs,,,0.01,,,100,5000,1.0000,0.9602,PASS,0.350485,PASS
+wielosekwencyjny,QKD XOR-folding,4 Longest Run of Ones,LongestRun,,,0.01,,,100,5000,0.9800,0.9602,PASS,0.616305,PASS
+wielosekwencyjny,QKD XOR-folding,6 DFT (Spectral),DFT,,,0.01,,,100,5000,0.9700,0.9602,PASS,0.0167175,PASS
+wielosekwencyjny,QKD XOR-folding,7 Non-overlapping Template,NonOverlapping,,,0.01,,,100,5000,0.9800,0.9602,PASS,0.779188,PASS
+wielosekwencyjny,QKD XOR-folding,9 Serial,Serial-p1,,,0.01,,,100,5000,1.0000,0.9602,PASS,0.759756,PASS
+wielosekwencyjny,QKD XOR-folding,9 Serial,Serial-p2,,,0.01,,,100,5000,1.0000,0.9602,PASS,0.678686,PASS
+wielosekwencyjny,QKD XOR-folding,10 Approximate Entropy,ApEn,,,0.01,,,100,5000,1.0000,0.9602,PASS,0.534146,PASS
+wielosekwencyjny,QKD XOR-folding,11 Cumulative Sums,Cusum-F,,,0.01,,,100,5000,1.0000,0.9602,PASS,0.678686,PASS
+wielosekwencyjny,QKD XOR-folding,11 Cumulative Sums,Cusum-B,,,0.01,,,100,5000,1.0000,0.9602,PASS,0.0219986,PASS
