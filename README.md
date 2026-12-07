@@ -1,4 +1,4 @@
-# QKD BB84 (ID Quantique Clavis II) – Key Validation & Statistical Analysis
+# QKD BB84 (ID Quantique Clavis II) – Key Acquisition, Validation & Statistical Analysis
 
 [Polski](#polski) | [English](#english)
 
@@ -6,15 +6,16 @@
 
 ## Polski
 
-Repozytorium zawiera fizyczny materiał kluczowy pozyskany w eksperymencie optycznej dystrybucji klucza (protokół **BB84**, szpula światłowodu jednomodowego **6,632 km**, tłumienie ok. 3 dB) na komercyjnym systemie **ID Quantique Clavis II** w Narodowym Laboratorium Technologii Kwantowych Politechniki Wrocławskiej (NLTK PWr), wraz ze skryptem walidacyjnym oraz pełnymi wynikami analizy entropii, korelacji i testów statystycznych **NIST SP 800-22**.
+Repozytorium zawiera fizyczny materiał kluczowy pozyskany w eksperymencie optycznej dystrybucji klucza (protokół **BB84**, szpula światłowodu jednomodowego **6,632 km**, tłumienie ok. 3 dB) na komercyjnym systemie **ID Quantique Clavis II** w Narodowym Laboratorium Technologii Kwantowych Politechniki Wrocławskiej (NLTK PWr), wraz ze skryptami akwizycji i walidacji oraz pełnymi wynikami analizy entropii, korelacji i testów statystycznych **NIST SP 800-22**.
 
 ### Struktura plików
 
 #### Skrypty
+- **`dump_key.py`** – lekki skrypt akwizycyjny w języku Python (wyłącznie biblioteka standardowa, kompatybilny ze starszym środowiskiem stacji roboczej Boba). Komunikuje się lokalnie po UDP (`127.0.0.1:5323`) z usługą *Key Manager* działającą w trybie `QKDSequence`, implementując 29-bajtowy binarny protokół zapytań z niestandardową sumą kontrolną CRC-32/BZIP2 (`poly = 0x04C11DB7`) oraz walidację 62-bajtowych odpowiedzi. Pobiera paczki po 256 bitów (32 B) z ulotnego bufora RAM aż do osiągnięcia zadanego celu (domyślnie 1 050 000 bitów), obsługuje puste cykle oczekiwania na kolejne destylacje, bezpieczne przerywanie (`Ctrl+C`) oraz tryb autotestu (`--test`), zapisując surowe bajty do `klucz_qkd_1M.bin` i listę 64-bitowych `KeyID` do `klucz_qkd_1M_ids.txt`.
 - **`qkd_stage2.py`** – główny skrypt walidacyjny w języku Python. Wczytuje binarny ciąg klucza, weryfikuje unikalność identyfikatorów paczek `KeyID` oraz telemetrię sesji z pliku `rawlogs`, oblicza entropię Shannona, min-entropię i funkcje korelacji (ACF/CCF), porównuje wariant wyjściowy (po wbudowanym *Privacy Amplification*) z dodatkowym debiasingiem (korektor von Neumanna, XOR-folding 2:1), uruchamia baterię 12 testów **NIST SP 800-22** (test pojedynczy 1M bitów + analiza wielosekwencyjna K = 100) oraz eksportuje wykresy, tabele i ziarno PQC.
 
 #### Dane wejściowe (akwizycja na Clavis II)
-- **`klucz_qkd_1M.bin`** – binarny plik z fizycznym kluczem QKD (**1 050 112 bitów = 131 264 bajty**, ok. 128,2 KiB; 4 102 paczki po 256 bitów), pobrany z pamięci RAM usługi *Key Manager* (port UDP `5323`) po wbudowanym wzmocnieniu prywatności macierzą Toeplitza.
+- **`klucz_qkd_1M.bin`** – binarny plik z fizycznym kluczem QKD (**1 050 112 bitów = 131 264 bajty**, ok. 128,2 KiB; 4 102 paczki po 256 bitów), pobrany skryptem `dump_key.py` z pamięci RAM usługi *Key Manager* (port UDP `5323`) po wbudowanym wzmocnieniu prywatności macierzą Toeplitza.
 - **`klucz_qkd_1M_ids.txt`** – rejestr 4 102 unikalnych, 64-bitowych identyfikatorów `KeyID` z 8 kolejnych cykli destylacji (potwierdzenie braku duplikatów).
 - **`rawlogs_20261204_klucz`** – pełny log telemetrii sesji `QKDSequence` (kalibracja, widzialność interferometru, QBER, SKR, statystyki przesiewania i wzmocnienia prywatności).
 
@@ -96,6 +97,21 @@ Bezpośrednie wyjście z systemu Clavis II (po wbudowanym wzmocnieniu prywatnoś
 
 ### Uruchomienie
 
+#### 1. Akwizycja klucza na stacji roboczej Boba (przy działającym `QKDSequence.sh`)
+Nie wymaga zewnętrznych bibliotek (wyłącznie standardowa biblioteka Pythona):
+
+```bash
+# Weryfikacja sumy kontrolnej CRC-32 i rozmiaru pakietu (29 B)
+python dump_key.py --test
+
+# Domyślny zrzut 1 050 000 bitów do klucz_qkd_1M.bin + klucz_qkd_1M_ids.txt
+python dump_key.py
+
+# Opcjonalnie z własną ścieżką wyjściową i docelową liczbą bitów
+python dump_key.py sciezka/klucz.bin 1200000
+```
+
+#### 2. Analiza entropii i testy NIST SP 800-22
 Wymagane pakiety Python 3: `numpy`, `scipy`, `matplotlib`.
 
 ```bash
@@ -113,15 +129,16 @@ python qkd_stage2.py --demo
 
 ## English
 
-This repository contains the physical secret key material acquired during an optical Quantum Key Distribution experiment (**BB84** protocol, **6.632 km** single-mode fiber spool, ~3 dB attenuation) on a commercial **ID Quantique Clavis II** system at the National Laboratory for Quantum Technologies, Wrocław University of Science and Technology (NLTK PWr), along with the validation pipeline and full entropy, correlation, and **NIST SP 800-22** statistical test results.
+This repository contains the physical secret key material acquired during an optical Quantum Key Distribution experiment (**BB84** protocol, **6.632 km** single-mode fiber spool, ~3 dB attenuation) on a commercial **ID Quantique Clavis II** system at the National Laboratory for Quantum Technologies, Wrocław University of Science and Technology (NLTK PWr), along with the acquisition and validation scripts and full entropy, correlation, and **NIST SP 800-22** statistical test results.
 
 ### Repository Structure
 
 #### Scripts
+- **`dump_key.py`** – lightweight Python key-acquisition client (standard library only, compatible with the legacy Bob workstation environment). Communicates locally over UDP (`127.0.0.1:5323`) with the Clavis II *Key Manager* during `QKDSequence`, implementing the 29-byte binary request protocol with a custom CRC-32/BZIP2 checksum (`poly = 0x04C11DB7`) and 62-byte response verification. Fetches 256-bit (32-byte) key packets from the volatile RAM buffer until the target length is reached (default: 1,050,000 bits), handles empty-buffer waits between distillation cycles, graceful interruption (`Ctrl+C`), and self-testing (`--test`), saving raw bytes to `klucz_qkd_1M.bin` and 64-bit hex `KeyID`s to `klucz_qkd_1M_ids.txt`.
 - **`qkd_stage2.py`** – main Python validation script. Loads the binary QKD key, verifies `KeyID` packet uniqueness and `rawlogs` session telemetry, computes Shannon entropy, min-entropy, and correlations (ACF/CCF), compares the post-PA output against additional debiasing extractors (von Neumann, 2:1 XOR-folding), executes a 12-test **NIST SP 800-22** suite (1 Mbit single-sequence + K = 100 multi-sequence analysis), and exports all plots, tables, and the PQC seed.
 
 #### Input Data (Acquired from Clavis II)
-- **`klucz_qkd_1M.bin`** – raw binary file containing the physical QKD secret key (**1,050,112 bits = 131,264 bytes**, ~128.2 KiB; 4,102 packets of 256 bits), dumped from the *Key Manager* RAM buffer (UDP port `5323`) after built-in Toeplitz-matrix Privacy Amplification.
+- **`klucz_qkd_1M.bin`** – raw binary file containing the physical QKD secret key (**1,050,112 bits = 131,264 bytes**, ~128.2 KiB; 4,102 packets of 256 bits), dumped via `dump_key.py` from the *Key Manager* RAM buffer (UDP port `5323`) after built-in Toeplitz-matrix Privacy Amplification.
 - **`klucz_qkd_1M_ids.txt`** – log of 4,102 unique 64-bit `KeyID` packet identifiers across 8 consecutive distillation cycles (confirming zero duplicates).
 - **`rawlogs_20261204_klucz`** – complete `QKDSequence` telemetry log (calibration metrics, interferometer visibility, QBER, SKR, sifting and Privacy Amplification statistics).
 
@@ -203,6 +220,21 @@ The direct Clavis II output (after built-in Privacy Amplification) passed **100%
 
 ### Usage
 
+#### 1. Key acquisition on Bob's workstation (with `QKDSequence.sh` running)
+No external dependencies required (Python standard library only):
+
+```bash
+# Verify CRC-32 checksum and 29-byte request packet format
+python dump_key.py --test
+
+# Default dump of 1,050,000 bits into klucz_qkd_1M.bin + klucz_qkd_1M_ids.txt
+python dump_key.py
+
+# Optional custom output path and target bit count
+python dump_key.py path/to/key.bin 1200000
+```
+
+#### 2. Entropy analysis & NIST SP 800-22 validation
 Required Python 3 packages: `numpy`, `scipy`, `matplotlib`.
 
 ```bash
